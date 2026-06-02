@@ -199,8 +199,3 @@ L.tileLayer(
 ```
 
 ---
-
-## License
-
-MIT
-```
