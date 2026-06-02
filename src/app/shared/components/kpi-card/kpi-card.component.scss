@@ -1,0 +1,50 @@
+.kpi-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  overflow: hidden;
+  transition: background 0.2s;
+
+  &:hover { background: var(--bg-card-hover); }
+
+  &__icon {
+    font-size: 24px;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(from var(--kpi-color) r g b / 0.15);
+    border-radius: 8px;
+  }
+
+  &__value {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--kpi-color);
+    line-height: 1;
+  }
+
+  &__label {
+    font-size: 11px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-top: 3px;
+  }
+
+  &__bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--kpi-color);
+    opacity: 0.6;
+  }
+}

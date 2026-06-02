@@ -1,0 +1,60 @@
+<div class="flight-list">
+  <div class="flight-list__header">
+    <span class="flight-list__title">Flights</span>
+    <span class="flight-list__count">{{ flights.length }}</span>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters" [formGroup]="filterForm">
+    <input class="filter-input" formControlName="callsign" placeholder="Search callsign..." />
+
+    <div class="filter-row">
+      <select class="filter-select" formControlName="status">
+        <option value="">All Status</option>
+        <option *ngFor="let s of statuses" [value]="s">{{ s | titlecase }}</option>
+      </select>
+
+      <select class="filter-select" formControlName="origin">
+        <option value="">Origin</option>
+        <option *ngFor="let o of origins" [value]="o">{{ o }}</option>
+      </select>
+
+      <select class="filter-select" formControlName="destination">
+        <option value="">Dest</option>
+        <option *ngFor="let d of destinations" [value]="d">{{ d }}</option>
+      </select>
+    </div>
+
+    <button class="clear-btn" (click)="clearFilters()" *ngIf="filterForm.dirty">
+      Clear Filters
+    </button>
+  </div>
+
+  <!-- Flight rows -->
+  <div class="flight-rows">
+    <div
+      class="flight-row"
+      *ngFor="let flight of flights; trackBy: trackByFlight"
+      [class.flight-row--selected]="selectedFlight?.id === flight.id"
+      [class]="'flight-row flight-row--' + flight.status"
+      (click)="onFlightClick(flight)"
+    >
+      <div class="flight-row__left">
+        <div class="flight-row__number">{{ flight.flightNumber }}</div>
+        <div class="flight-row__callsign">{{ flight.callsign }}</div>
+      </div>
+      <div class="flight-row__route">
+        <span class="flight-row__code">{{ flight.origin.code }}</span>
+        <span class="flight-row__arrow">→</span>
+        <span class="flight-row__code">{{ flight.destination.code }}</span>
+      </div>
+      <div class="flight-row__status">
+        <span class="status-dot" [class]="'status-dot--' + flight.status"></span>
+      </div>
+    </div>
+
+    <div class="flight-rows__empty" *ngIf="flights.length === 0">
+      No flights match the current filters.
+    </div>
+  </div>
+</div>

@@ -1,0 +1,82 @@
+<div class="detail-panel" *ngIf="flight; else emptyState">
+  <div class="detail-panel__header">
+    <div>
+      <div class="detail-panel__flight-no">{{ flight.flightNumber }}</div>
+      <div class="detail-panel__callsign">{{ flight.callsign }}</div>
+    </div>
+    <div class="detail-panel__actions">
+      <span class="status-badge" [class]="'status-badge--' + flight.status">
+        {{ flight.status | uppercase }}
+      </span>
+      <button class="close-btn" (click)="close()">✕</button>
+    </div>
+  </div>
+
+  <div class="route-visual">
+    <div class="route-visual__airport">
+      <div class="route-visual__code">{{ flight.origin.code }}</div>
+      <div class="route-visual__city">{{ flight.origin.city }}</div>
+    </div>
+    <div class="route-visual__line">
+      <div class="route-visual__progress" [style.width.%]="flight.progress"></div>
+      <span class="route-visual__plane">✈</span>
+    </div>
+    <div class="route-visual__airport route-visual__airport--dest">
+      <div class="route-visual__code">{{ flight.destination.code }}</div>
+      <div class="route-visual__city">{{ flight.destination.city }}</div>
+    </div>
+  </div>
+
+  <div class="detail-grid">
+    <div class="detail-item">
+      <div class="detail-item__label">Aircraft</div>
+      <div class="detail-item__value">{{ flight.aircraftType }}</div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-item__label">Altitude</div>
+      <div class="detail-item__value">{{ flight.altitude | number }} ft</div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-item__label">Speed</div>
+      <div class="detail-item__value">{{ flight.speed }} km/h</div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-item__label">Heading</div>
+      <div class="detail-item__value">{{ flight.heading }}°</div>
+    </div>
+    <div class="detail-item detail-item--full">
+      <div class="detail-item__label">Origin</div>
+      <div class="detail-item__value">{{ flight.origin.name }} ({{ flight.origin.code }})</div>
+    </div>
+    <div class="detail-item detail-item--full">
+      <div class="detail-item__label">Destination</div>
+      <div class="detail-item__value">{{ flight.destination.name }} ({{ flight.destination.code }})</div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-item__label">ETD</div>
+      <div class="detail-item__value">{{ flight.estimatedDeparture | date:'HH:mm' }}</div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-item__label">ETA</div>
+      <div class="detail-item__value">{{ flight.estimatedArrival | date:'HH:mm' }}</div>
+    </div>
+  </div>
+
+  <div class="progress-section">
+    <div class="progress-section__label">
+      <span>Progress</span>
+      <span>{{ flight.progress }}%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-bar__fill" [style.width.%]="flight.progress"
+           [class.progress-bar__fill--delayed]="flight.status === 'delayed'"></div>
+    </div>
+  </div>
+</div>
+
+<ng-template #emptyState>
+  <div class="empty-state">
+    <div class="empty-state__icon">✈</div>
+    <div class="empty-state__text">Select a flight to view details</div>
+  </div>
+</ng-template>

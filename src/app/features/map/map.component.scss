@@ -1,0 +1,82 @@
+:host { display: block; height: 100%; }
+
+.map-container {
+  width: 100%;
+  height: 100%;
+}
+
+::ng-deep {
+  .plane-marker {
+    font-size: 18px;
+    display: block;
+    filter: drop-shadow(0 0 4px currentColor);
+    cursor: pointer;
+    transition: transform 0.2s;
+
+    &:hover { transform: scale(1.3) rotate(0deg) !important; }
+  }
+
+  .cluster-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(59, 130, 246, 0.85);
+    border: 2px solid rgba(59, 130, 246, 0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 0 12px rgba(59, 130, 246, 0.5);
+  }
+
+  .flight-popup-wrapper .leaflet-popup-content-wrapper {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5) !important;
+    color: var(--text-primary) !important;
+    padding: 0 !important;
+  }
+
+  .flight-popup-wrapper .leaflet-popup-tip { background: var(--bg-card) !important; }
+
+  .flight-popup {
+    padding: 10px 14px;
+
+    .fp-number { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+    .fp-route { font-size: 11px; color: var(--text-secondary); margin: 2px 0; }
+    .fp-status {
+      font-size: 10px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.5px; padding: 2px 6px; border-radius: 4px; display: inline-block;
+
+      &--active { background: rgba(34,197,94,0.2); color: #22c55e; }
+      &--delayed { background: rgba(245,158,11,0.2); color: #f59e0b; }
+      &--arrived { background: rgba(59,130,246,0.2); color: #3b82f6; }
+      &--scheduled { background: rgba(139,92,246,0.2); color: #8b5cf6; }
+      &--cancelled { background: rgba(239,68,68,0.2); color: #ef4444; }
+    }
+  }
+
+  .airport-label {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text-secondary) !important;
+    font-size: 10px !important;
+    padding: 2px 6px !important;
+    box-shadow: none !important;
+
+    &::before { display: none !important; }
+  }
+
+  .leaflet-control-zoom {
+    border: 1px solid var(--border) !important;
+    a {
+      background: var(--bg-card) !important;
+      color: var(--text-primary) !important;
+      border: none !important;
+      &:hover { background: var(--bg-card-hover) !important; }
+    }
+  }
+}

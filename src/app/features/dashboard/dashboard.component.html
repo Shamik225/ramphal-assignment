@@ -1,0 +1,35 @@
+<div class="dashboard">
+  <!-- KPI Bar -->
+  <div class="kpi-bar">
+    <app-kpi-card label="Total Flights" [value]="kpis.total" icon="✈" color="var(--accent)"></app-kpi-card>
+    <app-kpi-card label="Active" [value]="kpis.active" icon="🟢" color="var(--status-active)"></app-kpi-card>
+    <app-kpi-card label="Delayed" [value]="kpis.delayed" icon="⚠" color="var(--status-delayed)"></app-kpi-card>
+    <app-kpi-card label="Arrived" [value]="kpis.arrived" icon="✅" color="var(--status-arrived)"></app-kpi-card>
+    <app-kpi-card label="Scheduled" [value]="kpis.scheduled" icon="🕐" color="var(--status-scheduled)"></app-kpi-card>
+    <app-kpi-card label="Cancelled" [value]="kpis.cancelled" icon="✕" color="var(--status-cancelled)"></app-kpi-card>
+  </div>
+
+  <!-- Main layout -->
+  <div class="main-layout">
+    <!-- Left: Flight list + filters -->
+    <aside class="sidebar sidebar--left">
+      <app-flight-list
+        [flights]="filteredFlights"
+        [selectedFlight]="selectedFlight">
+      </app-flight-list>
+    </aside>
+
+    <!-- Center: Map -->
+    <section class="map-area">
+      <app-map
+        [flights]="filteredFlights"
+        [selectedFlight]="selectedFlight">
+      </app-map>
+    </section>
+
+    <!-- Right: Flight detail -->
+    <aside class="sidebar sidebar--right">
+      <app-flight-detail [flight]="selectedFlight"></app-flight-detail>
+    </aside>
+  </div>
+</div>
